@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compreendendo o Autismo (TEA) - Guia e Apoio</title>
+    <style>
+        /* ======================================= */
+        /* GERAL & ESTRUTURA                       */
+        /* ======================================= */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ======================================= */
+        /* TEMA ESCURO (DARK - PADRÃO)             */
+        /* ======================================= */
+        body.theme-dark {
+            background-color: #2c2c2c;
+            color: #f0f0f0;
+        }
+
+        body.theme-dark a {
+            color: #8ab4f8; /* Azul mais clara para links */
+        }
+
+        body.theme-dark header {
+            background-color: #3a3a3a;
+            color: #f0f0f0;
+            border-bottom: 1px solid #4a4a4a;
+        }
+
+        body.theme-dark footer {
+            background-color: #3a3a3a;
+            color: #bbbbbb;
+            border-top: 1px solid #4a4a4a;
+        }
+
+        body.theme-dark .tab-button {
+            background-color: #4a4a4a;
+            color: #e0e0e0;
+        }
+
+        body.theme-dark .tab-button:hover:not(.active) {
+            background-color: #5a5a5a;
+        }
+
+        body.theme-dark .tab-button.active {
+            background-color: #8ab4f8; /* Azul claro */
+            color: #333333;
+        }
+
+        body.theme-dark .intro, body.theme-dark .tab-pane, .message-box {
+            background-color: #3a3a3a;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            border: 1px solid #5a5a5a;
+        }
+        
+        body.theme-dark .intro .disclaimer {
+            color: #aaaaaa;
+            border-top: 1px dashed #555;
+        }
+
+        body.theme-dark .tabs-nav {
+            border-bottom: 2px solid #555;
+        }
+        
+        body.theme-dark .intro h2, body.theme-dark .tab-pane h3 {
+            color: #8ab4f8; /* Azul claro */
+        }
+        
+        body.theme-dark .tab-pane h4 {
+            color: #f0f0f0;
+            border-bottom: 1px solid #5a5a5a;
+        }
+
+        /* ======================================= */
+        /* TEMA CLARO (WHITE)                      */
+        /* ======================================= */
+        body.theme-light {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        body.theme-light a {
+            color: #007bff;
+        }
+
+        body.theme-light header {
+            background-color: #ffffff;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+
+        body.theme-light footer {
+            background-color: #ffffff;
+            color: #555;
+            border-top: 1px solid #eee;
+        }
+
+        body.theme-light .tab-button {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        body.theme-light .tab-button.active {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+
+        body.theme-light .intro, body.theme-light .tab-pane, .message-box {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        body.theme-light .tab-pane {
+             border: 1px solid #ddd;
+        }
+
+        body.theme-light .intro h2, body.theme-light .tab-pane h3 {
+            color: #007bff;
+        }
+
+        body.theme-light .intro .disclaimer {
+            color: #666;
+            border-top: 1px dashed #eee;
+        }
+
+        /* ======================================= */
+        /* COMPONENTES COMPARTILHADOS              */
+        /* ======================================= */
+
+        header {
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        #theme-toggle {
+            background: none;
+            border: 1px solid currentColor;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        #theme-toggle:hover {
+            opacity: 0.8;
+        }
+
+        .intro {
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+            border-radius: 5px 5px 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .tab-pane h4 {
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        .tab-pane ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            padding: 0;
+        }
+
+        /* Mensagem de Apoio */
+        .message-box {
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 40px;
+            border-left: 5px solid #8ab4f8;
+        }
+        
+        .message-box h3 {
+            color: #ffcc00; /* Cor de destaque */
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+        .message-box p {
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .tabs-nav {
+                flex-direction: column; 
+            }
+
+            .tab-button {
+                border-radius: 0;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+    <header>
+        <div class="container">
+            <h1>Compreendendo o Transtorno do Espectro Autista (TEA)</h1>
+            <button id="theme-toggle" aria-label="Alternar tema claro/escuro">
+                <span class="icon-sun" style="display: none;">☀️</span>
+                <span class="icon-moon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Bem-vindo(a) ao Guia sobre o TEA</h2>
+            <p>O Transtorno do Espectro Autista (TEA) é uma condição do neurodesenvolvimento que afeta a comunicação, a interação social e o comportamento. É um **espectro**, o que significa que afeta as pessoas de maneiras e intensidades muito diferentes.</p>
+            <p>As informações aqui apresentadas são baseadas nas diretrizes do **DSM-5** (Manual Diagnóstico e Estatístico de Transtornos Mentais - 5ª Edição), o padrão global para diagnóstico, e outras pesquisas científicas renomadas.</p>
+            <p class="disclaimer"><strong>Disclaimer:</strong> Este site não substitui a avaliação, diagnóstico ou tratamento de profissionais de saúde qualificados (neurologistas, psicólogos, terapeutas ocupacionais, fonoaudiólogos, etc.). Em caso de dúvidas ou preocupações, procure um especialista.</p>
+        </section>
+
+        <nav class="tabs-nav">
+            <button class="tab-button active" data-tab="nivel1">Nível 1: Requer Suporte</button>
+            <button class="tab-button" data-tab="nivel2">Nível 2: Requer Suporte Substancial</button>
+            <button class="tab-button" data-tab="nivel3">Nível 3: Requer Suporte Muito Substancial</button>
+        </nav>
+
+        <div id="tab-content">
+            <div class="tab-pane active" id="nivel1">
+                <h3>Autismo Nível 1: Requer Suporte</h3>
+                <p>Neste nível, os sintomas do TEA são geralmente mais sutis ou leves, mas ainda assim impactam a vida diária do indivíduo. O suporte é necessário para ajudar a pessoa a navegar em situações sociais e manter a funcionalidade em diversos contextos.</p>
+
+                <h4>Comunicação Social e Interação:</h4>
+                <ul>
+                    <li>Dificuldade em iniciar interações sociais, embora possa tentar se engajar se for convidado(a).</li>
+                    <li>Pode apresentar dificuldades em manter uma conversação "de mão dupla", tendo problemas para saber quando é a sua vez de falar ou como mudar de assunto de forma apropriada.</li>
+                    <li>Pouca flexibilidade na transição entre diferentes atividades sociais ou grupos.</li>
+                    <li>Pode ter dificuldade em entender nuances da comunicação não verbal, como expressões faciais sutis, tom de voz, sarcasmo ou ironia.</li>
+                    <li>Interesses específicos podem dominar as conversas, com dificuldade em se desviar deles.</li>
+                </ul>
+
+                <h4>Comportamentos Restritos e Repetitivos:</h4>
+                <ul>
+                    <li>A inflexibilidade comportamental (resistência a mudanças) pode causar interferência em um ou mais contextos (ex: escola, trabalho, vida familiar).</li>
+                    <li>Pode ter dificuldades em organização e planejamento de tarefas, especialmente aquelas que exigem etapas sequenciais.</li>
+                    <li>Apego a rotinas e padrões de comportamento; pode ficar chateado(a) ou ansioso(a) com pequenas mudanças.</li>
+                    <li>Interesses altamente focados e específicos, que podem ser incomuns em sua intensidade.</li>
+                    <li>Pode apresentar movimentos repetitivos sutis (ex: balançar os pés, tique nervoso) em momentos de ansiedade ou excitação.</li>
+                </ul>
+                <p><strong>Exemplo:</strong> Uma criança pode querer brincar apenas com um tipo específico de brinquedo e ter dificuldade em se juntar a outras brincadeiras, ou um adulto pode ter dificuldade em "ler" as pistas sociais em um ambiente de trabalho.</p>
+            </div>
+
+            <div class="tab-pane" id="nivel2">
+                <h3>Autismo Nível 2: Requer Suporte Substancial</h3>
+                <p>Neste nível, os sintomas do TEA são mais óbvios e frequentes, causando dificuldades marcantes em diversas áreas da vida. O suporte é substancialmente necessário para ajudar o indivíduo a funcionar de forma independente e participar ativamente da sociedade.</p>
+
+                <h4>Comunicação Social e Interação:</h4>
+                <ul>
+                    <li>Deficits marcantes e evidentes nas habilidades de comunicação social verbal e não verbal.</li>
+                    <li>Interações sociais são significativamente limitadas. O indivíduo inicia interações simples e responde de forma reduzida, atípica ou não convencional.</li>
+                    <li>A fala pode ser atípica, incluindo ecolalia (repetição de palavras ou frases de outras pessoas) ou uso de frases pré-fabricadas.</li>
+                    <li>Contato visual pode ser inconsistente ou evitado. Expressões faciais e gestos podem ser limitados ou descontextualizados.</li>
+                    <li>Dificuldade extrema em mudar de assunto em uma conversa ou em adaptar o comportamento social a diferentes contextos.</li>
+                </ul>
+
+                <h4>Comportamentos Restritos e Repetitivos:</h4>
+                <ul>
+                    <li>A inflexibilidade comportamental, a dificuldade de lidar com mudanças ou os comportamentos repetitivos (ex: balançar o corpo, *flapping* das mãos, ou andar nas pontas dos pés) são óbvios para o observador casual e interferem em uma variedade de contextos.</li>
+                    <li>Angústia significativa e/ou dificuldade para mudar o foco de uma atividade para outra, mesmo com indicação clara.</li>
+                    <li>Interesses fixos e restritos, que podem ser muito intensos e difíceis de desviar.</li>
+                    <li>Pode ter padrões de pensamento rígidos e resistência a qualquer alteração de rotina.</li>
+                    <li>Sensibilidade incomum a estímulos sensoriais (sons, luzes, texturas, cheiros), podendo levar a sobrecarga sensorial e crises.</li>
+                </ul>
+                <p><strong>Exemplo:</strong> Uma criança pode ter dificuldade em interagir com colegas na escola, preferindo brincar sozinha ou seguir rotinas muito específicas. Um adulto pode ter dificuldade em manter um emprego devido à inflexibilidade ou à dificuldade em se comunicar no ambiente de trabalho.</p>
+            </div>
+
+            <div class="tab-pane" id="nivel3">
+                <h3>Autismo Nível 3: Requer Suporte Muito Substancial</h3>
+                <p>Neste nível, os sintomas do TEA são graves e causam um impacto funcional muito significativo em todas as áreas da vida. O indivíduo requer suporte muito substancial e intensivo para conseguir realizar as atividades básicas do dia a dia e se desenvolver.</p>
+
+                <h4>Comunicação Social e Interação:</h4>
+                <ul>
+                    <li>Deficits graves nas habilidades de comunicação social verbal e não verbal, resultando em **comprometimento funcional grave**.</li>
+                    <li>Inicia interações sociais muito raramente e, quando o faz, é de forma extremamente limitada e atípica.</li>
+                    <li>Pode haver poucas palavras inteligíveis ou nenhuma fala funcional (indivíduos considerados **não-verbais** ou **minimamente verbais**).</li>
+                    <li>A comunicação pode ser através de gestos muito básicos, vocalizações sem sentido ou usando sistemas de comunicação alternativa e aumentativa (CAA).</li>
+                    <li>Ausência de contato visual ou contato visual muito breve e irregular.</li>
+                    <li>Dificuldade extrema em entender ou usar a comunicação não verbal (expressões faciais, postura corporal, gestos).</li>
+                </ul>
+
+                <h4>Comportamentos Restritos e Repetitivos:</h4>
+                <ul>
+                    <li>A inflexibilidade extrema de comportamento, a dificuldade intensa para lidar com mudanças ou os comportamentos repetitivos (ex: autoestimulação severa, padrões motores repetitivos pronunciados) interferem notavelmente no funcionamento diário em todas as esferas.</li>
+                    <li>Grande angústia ou dificuldade em mudar o foco de uma ação para outra, mesmo com tentativas intensas de redirecionamento.</li>
+                    <li>Interesses fixos e restritos que são extremamente intensos e consomem a maior parte do tempo do indivíduo.</li>
+                    <li>Pode apresentar autoagressão (ex: bater a cabeça, morder-se) ou comportamentos desafiadores em resposta a mudanças ou frustrações.</li>
+                    <li>Hipersensibilidade ou hiposensibilidade severa a estímulos sensoriais, que podem ser debilitantes e desencadear crises intensas.</li>
+                </ul>
+                <p><strong>Exemplo:</strong> Um indivíduo neste nível pode necessitar de apoio constante para tarefas diárias como alimentação, higiene e vestir-se. Pode ter dificuldade em comunicar suas necessidades básicas e exibir comportamentos repetitivos intensos que exigem supervisão contínua.</p>
+            </div>
+        </div>
+
+        <section class="message-box">
+            <h3>Uma Mensagem de Coração para Coração</h3>
+            <p>Se você é mãe, pai ou cuidador de um filho(a) com autismo que requer suporte substancial ou muito substancial, saiba que **você não está sozinho(a).**</p>
+            <p>Como pessoa autista, compreendo a jornada e a intensidade desse amor. O valor da dedicação e o amor que você oferece ao seu filho(a) ou parente é **infinitamente maior** do que qualquer recurso ou material que possamos oferecer. Este site e os conteúdos que disponibilizamos são **totalmente gratuitos**, pois o seu amor e a sua luta já pagaram o preço mais alto. **Sua força inspira a todos nós.**</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Iniciativa Autismo e Apoio. Conteúdo desenvolvido por uma pessoa no espectro.</p>
+            <p>Fontes: Diretrizes do DSM-5 e Pesquisas do Neurodesenvolvimento.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referências de Elementos
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            const sunIcon = document.querySelector('.icon-sun');
+            const moonIcon = document.querySelector('.icon-moon');
+            const tabButtons = document.querySelectorAll('.tabs-nav .tab-button');
+            const tabPanes = document.querySelectorAll('#tab-content .tab-pane');
+
+            // 1. Lógica para Troca de Tema
+            // O tema dark é o padrão neste código, então 'theme-dark' é o fallback.
+            const savedTheme = localStorage.getItem('theme') || 'theme-dark';
+            body.classList.add(savedTheme);
+            
+            // Ajustar ícones com base no tema salvo
+            if (savedTheme === 'theme-dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'inline';
+            } else {
+                sunIcon.style.display = 'inline';
+                moonIcon.style.display = 'none';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                if (body.classList.contains('theme-light')) {
+                    // Mudar para Dark
+                    body.classList.replace('theme-light', 'theme-dark');
+                    localStorage.setItem('theme', 'theme-dark');
+                    sunIcon.style.display = 'none';
+                    moonIcon.style.display = 'inline';
+                } else {
+                    // Mudar para Light
+                    body.classList.replace('theme-dark', 'theme-light');
+                    localStorage.setItem('theme', 'theme-light');
+                    sunIcon.style.display = 'inline';
+                    moonIcon.style.display = 'none';
+                }
+            });
+
+            // 2. Lógica para as Abas
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // 1. Desativar todos
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanes.forEach(pane => pane.classList.remove('active'));
+
+                    // 2. Ativar o botão clicado
+                    button.classList.add('active');
+
+                    // 3. Ativar o painel correspondente
+                    const targetTab = button.dataset.tab;
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+
+            // Ativar a primeira aba por padrão ao carregar a página
+            if (tabButtons.length > 0) {
+                // Simula um clique no primeiro botão para garantir que o conteúdo apareça
+                tabButtons[0].click(); 
+            }
+        });
+    </script>
+</body>
+</html>
